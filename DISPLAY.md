@@ -1,0 +1,157 @@
+# Ledger Nano X display module: connector and interface
+
+How to drive the Nano X's OLED display module from a board of your own. Everything here is stated from the
+display's point of view; the Nano X board only serves as the reference design it was traced from.
+
+Each fact is marked with where it comes from:
+
+- **[DS]** a manufacturer datasheet (Hirose BM20, Solomon Systech SSD1312 Rev 1.0)
+- **[SDK]** Ledger's `ledger-secure-sdk`
+- **[traced]** traced or measured on a Nano X board (see the rest of this repo)
+- **[likely]** inferred from what the pin connects to on the Nano X, not measured
+
+## Summary
+
+| | |
+|---|---|
+| Panel | 128 x 64 monochrome passive-matrix OLED [DS] |
+| Controller | Solomon Systech SSD1312 [SDK]: the MCU reports `SEPROXYHAL_TAG_SESSION_START_EVENT_FEATURE_SCREEN_SSD1312` in `include/seproxyhal_protocol.h` |
+| Interface | 4-wire SPI (SCLK, MOSI, CS#, D/C#) plus RES#, write only [traced] |
+| Logic supply (VDD) | 3.3 V on the Nano X [traced]; SSD1312 accepts 1.65 to 3.5 V [DS] |
+| Panel supply (VCC) | supplied from outside, 7.5 to 16.5 V [DS]; the Nano X makes it with a TI TLV61046A boost converter [traced]; its voltage has not been measured |
+| Connector on the display flex | Hirose BM20B(0.8)-16DP-0.4V(51) header [traced: mates with the receptacle below] |
+| Connector on your board | Hirose **BM20B(0.8)-16DS-0.4V(51)** receptacle, **LCSC / JLCPCB C3650517** [DS] |
+
+## Connector
+
+Hirose BM20 series, 0.4 mm pitch, 2 rows, 0.8 mm mated height [DS].
+
+| | Receptacle (your board) | Header (display flex) |
+|---|---|---|
+| Part number | BM20B(0.8)-16DS-0.4V(51) | BM20B(0.8)-16DP-0.4V(51) |
+| Hirose number | 0684-9041-0 51 | |
+| LCSC | C3650517 | C424533 |
+| Body | 5.68 x 2.30 mm, 0.8 mm high | |
+
+Rated 0.3 A per contact, 30 V AC/DC. **The connector is not polarized** [DS]: the flex plugs in either way round,
+and turned by 180 degrees it puts the panel supply on CS#. See [Orientation](#orientation).
+
+### Footprint (receptacle)
+
+Hirose's recommended PCB layout for the H = 0.8 mm, 16-contact receptacle [DS]. Top view, in mm from the connector
+centre; X is across the two rows, Y is along the connector.
+
+| Pads | Pad size (X x Y) | Pad centres |
+|---|---|---|
+| Signal, 16 | 0.42 x 0.23 | X = -1.09 (row A) and +1.09 (row B); Y = -1.4, -1.0, -0.6, -0.2, +0.2, +0.6, +1.0, +1.4 |
+| Hold-down, 4 | 0.75 x 0.30 | X = +/-0.925; Y = +/-2.61 |
+
+Derived from the datasheet dimensions: signal pads span 2.60 mm outer to 1.76 mm inner (pitch 0.4, first to last
+contact B = 2.8); hold-down pads are 0.30 wide, span the same 2.60 mm with a 1.10 mm gap, and sit C = 5.22 apart.
+Pad tolerances are +/-0.02.
+
+Stencil, 100 um thick [DS]: signal apertures 0.30 x 0.23, spanning 2.6 mm outer to 2.0 mm inner (the outer
+0.30 mm of each pad); hold-down apertures 0.30 wide over the same 2.6 mm span with the 1.10 mm gap.
+
+The Nano X board's pads, measured from photos, match this layout to within about 0.05 mm [traced]. Tie the
+hold-down pads to GND, as on the Nano X [traced].
+
+## Pinout
+
+Contacts are named by row and position, which is unambiguous on any board: **row A** and **row B**, positions
+**1 to 8** counted from the end where A1 is MOSI. The pin numbers 1 to 16 are only this repo's convention (odd =
+row A, even = row B) and have **not** been checked against Hirose's own numbering, so lay out by position, not by
+number.
+
+Top view of the **receptacle on your board** (same view as the footprint table: row A at X -1.09, position 1 at
+Y -1.4):
+
+| Y (mm) | Row A | Signal | Row B | Signal |
+|---|---|---|---|---|
+| -1.4 | A1 (pin 1) | MOSI (SDIN) | B1 (pin 2) | GND |
+| -1.0 | A2 (pin 3) | VDD, 3.3 V | B2 (pin 4) | SCLK |
+| -0.6 | A3 (pin 5) | D/C# | B3 (pin 6) | RES# [likely] |
+| -0.2 | A4 (pin 7) | GND | B4 (pin 8) | CS# |
+| +0.2 | A5 (pin 9) | VCOMH [likely] | B5 (pin 10) | IREF [likely] |
+| +0.6 | A6 (pin 11) | VDD, 3.3 V | B6 (pin 12) | VCC, panel supply (high voltage) |
+| +1.0 | A7 (pin 13) | not connected | B7 (pin 14) | not connected |
+| +1.4 | A8 (pin 15) | not connected | B8 (pin 16) | not connected |
+| | hold-downs | GND | | |
+
+Where the [likely] entries come from, on the Nano X [traced]: RES# goes to the main MCU, not the secure element;
+VCOMH goes only to a capacitor to ground (C31); IREF goes only to a resistor to ground (R33). The SSD1312 needs
+exactly that on those two pins [DS]. "Not connected" means nothing on the Nano X board reaches those pads; the flex
+may still use them.
+
+The **header on the display flex** mates face down, so looking straight at its contacts the rows appear swapped
+left to right: A1 (MOSI) is then at the same end as before but on the right.
+
+## Orientation
+
+Because the connector is not polarized, check which way your flex goes before powering it. A continuity meter on an
+unpowered display is enough; on the header's contacts:
+
+1. The two **VDD** contacts (A2 and A6) should be shorted together on the flex: they are in the **same row**, at
+   positions 2 and 6.
+2. The two **GND** contacts (B1 and A4) and the header's metal hold-downs should read as one net.
+
+Turned by 180 degrees, VDD would sit at B3 and B7 instead, so those two checks fix the orientation. They rest on
+the flex joining its own VDD and GND contacts, which is usual but has not been tested on a Nano X flex. Then place
+your receptacle so that the display lies where you want it with A1 at the matching end.
+
+## Circuit for your board
+
+Following the SSD1312 datasheet's application example for external VCC [DS], and the Nano X [traced]:
+
+| Pin | Connect to | Value |
+|---|---|---|
+| VDD (A2, A6) | 3.3 V | decouple at the connector; the datasheet example uses 1 uF |
+| GND (B1, A4, hold-downs) | ground | |
+| VCC (B6) | output of a boost converter (the Nano X uses a TI TLV61046A) | 7.5 to 16.5 V; the datasheet example uses 12 V with 2.2 uF to ground |
+| VCOMH (A5) | capacitor to ground | datasheet example 2.2 uF |
+| IREF (B5) | resistor to ground | R = (VCC - 2 V) / 10 uA, so 1 Mohm at VCC = 12 V |
+| MOSI, SCLK, CS#, D/C#, RES# | MCU SPI and GPIOs | 3.3 V logic (VDD level) |
+| A7, A8, B7, B8 | leave open | |
+
+The Nano X's own VCC voltage, C31 (VCOMH) and R33 (IREF) values have not been measured. With a donor board you can
+read them in place, as both parts go to ground, and the VCC voltage at test pad 38 while the display is on.
+
+IREF sets the segment current: ISEG = (contrast / 255) x 48 x IREF, so 10 uA gives the maximum 480 uA at contrast
+255 [DS]. Keep the IREF resistor tied to VCC's actual value.
+
+## Driving it
+
+Interface [DS]: 4-wire SPI, mode 0 (data sampled on the rising edge of SCLK), MSB first; D/C# low for a command
+byte, high for display data. SCLK cycle at least 50 ns, so up to 20 MHz. The controller cannot be read back over
+SPI.
+
+Power up, with external VCC [DS]:
+
+1. Turn VDD on.
+2. Wait at least 20 ms, then pull RES# low for at least 3 us and release it.
+3. Turn VCC on.
+4. Send the initialization commands, then AFh (display on). The panel lights after about 100 ms.
+
+Power down: send AEh (display off), turn VCC off, then turn VDD off (typically 100 ms later). VDD must never go off
+before VCC, and neither supply may be pulled to ground: leave VCC floating when off [DS].
+
+Initialization notes [DS]:
+
+- Do **not** enable the internal charge pump (command 8Dh with 12h/52h/72h/92h): VCC comes from outside, and the
+  flex does not bring out the charge pump capacitor pins.
+- External IREF is the reset default (command ADh, A[4] = 0); keep it, since the flex brings IREF out to a resistor.
+- The panel's orientation (segment remap A0h/A1h, COM scan direction C0h/C8h), COM pin configuration (DAh) and any
+  display offset (D3h) are **not known** for this panel; the SSD1312 resets to a 128 x 64 layout, so start from
+  the reset values and flip A0h/A1h and C0h/C8h until the image is the right way round.
+
+## Sources
+
+- Hirose BM20 series catalog (receptacle drawing, recommended PCB layout and stencil, pages 3 and 4):
+  https://www.mouser.com/datasheet/3/731/1/BM20_Catalog_D47513_en.pdf
+- LCSC C3650517 (receptacle): https://lcsc.com/product-detail/Board-to-Board-and-Backplane-Connector_HRS-Hirose-BM20B-0-8-16DS-0-4V-51_C3650517.html
+- LCSC C424533 (header): https://lcsc.com/product-detail/Board-to-Board-and-Backplane-Connector_HRS-Hirose-BM20B-0-8-16DP-0-4V-51_C424533.html
+- Solomon Systech SSD1312 datasheet, Rev 1.0 (Jan 2019): sections 6.8 to 6.10 (IREF, power sequence), 9 (SPI
+  timing), 10 (application example), command table
+- Ledger `ledger-secure-sdk`, `include/seproxyhal_protocol.h`:
+  https://github.com/LedgerHQ/ledger-secure-sdk/blob/master/include/seproxyhal_protocol.h
+- This repo: the `BTB` entry in `components.js`, the OLED nets in `traces.js`, test pads 31 and 33 to 39 in `pads.js`

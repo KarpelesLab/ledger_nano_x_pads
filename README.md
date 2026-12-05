@@ -76,6 +76,7 @@ not confirmed; the others were measured or follow from what the pad connects to.
 | `kicad/se1_ct.js` | Model of the secure element from an X-ray CT scan, which the 3D viewer loads when zoomed in on it |
 | `kicad/se1_die.jpg` | Photo of the secure element die's top metal layer (the ST K500A die), stitched from the four 100x shots in `img/se1_die/`, cropped to the die edge and turned to match the CT model; the 3D viewer lays it on the die of the CT model |
 | `index.html` | Landing page of the published site |
+| `DISPLAY.md` | The display module on its own: connector part and footprint, pinout, supplies and how to drive its SSD1312, for reusing it on another board |
 
 ## Working on it
 
