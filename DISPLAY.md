@@ -60,8 +60,8 @@ of the plate, facing back. The plate stiffens the flex behind the connector.
 
 The flex is silkscreened with contact numbers around the header: 1 and 2 at one end, 15 and 16 at the other, odd
 numbers in one row and even in the other. Beyond the end contacts, each row also has a tail of the header's
-grounded metal fittings, which looks like one more contact. The even ones meet the board's row B, and the 15/16 end most
-likely meets the board's pin 1 end (see [Orientation](#orientation)).
+grounded metal fittings, which looks like one more contact. The even contacts meet the board's row B, and the
+15/16 end meets the board's pin 1 end (see [Orientation](#orientation)).
 
 ![The header on the back of the flex, with its contact numbers](img/display/flex_connector.jpg)
 
@@ -122,7 +122,7 @@ number.
 
 Top view of the **receptacle on your board** (same view as the footprint table: row A at X -1.09, position 1 at
 Y -1.4). The Flex columns give the number printed on the display's flex next to the contact that would mate with
-it; that mapping is likely but not yet confirmed (see [Orientation](#orientation)).
+it (see [Orientation](#orientation)).
 
 | Y (mm) | Row A | Flex | Signal | Row B | Flex | Signal |
 |---|---|---|---|---|---|---|
@@ -147,8 +147,8 @@ VCOMH and IREF are confirmed by measurement with the display plugged in and on [
 
 "Not connected" means nothing on the Nano X board reaches those pads; the flex may still use them.
 
-The **header on the display flex** mates face down: its even contacts meet row B, and its 15/16 end most likely
-meets the A1/B1 end; see [Orientation](#orientation).
+The **header on the display flex** mates face down: its even contacts meet row B, and its 15/16 end meets the A1/B1
+end; see [Orientation](#orientation).
 
 ## Orientation
 
@@ -158,16 +158,19 @@ The flex is printed with its own contact numbers around the header: 1 and 2 at o
 odd in one row and even in the other (see [Mechanical](#mechanical)). On the Nano X, the flex's even contacts mate
 with the receptacle row nearer the end of the board [traced], which is row B: even meets even.
 
-Along the rows, the numbering most likely runs the other way [likely]. Each numbering reads the same way seen from
-its own contact side (1 and 2 at the top, odd on the left), and mating face to face mirrors one against the other;
-with the rows kept, the mirror must run along them. So flex contact n meets board pin 16 - n (odd n) or 18 - n
-(even n), as in the Flex columns of the [pinout](#pinout): the flex's 15/16 end goes to the board's A1/B1 end.
-Seeing which end of the flex sits nearer test pad 39 when mated on the Nano X would confirm it.
+Along the rows, the numbering runs the other way. Each numbering reads the same way seen from its own contact side
+(1 and 2 at the top, odd on the left), and mating face to face mirrors one against the other; with the rows kept,
+the mirror runs along them. So flex contact n meets board pin 16 - n (odd n) or 18 - n (even n), as in the Flex
+columns of the [pinout](#pinout): the flex's 15/16 end goes to the board's A1/B1 end.
 
-The flex grounds both ends of its even row: its contacts **2 and 16** are each joined to ground [traced]. That
-fits even meeting row B, whose B1 is GND on the board, and rules out the rows being swapped, which would put the
-flex's 2 or 16 on MOSI. It holds either way along the row, so it does not settle the direction: with the mapping
-above, the flex's 16 meets the board's GND (B1) and its 2 the unconnected B8.
+Measured on the flex [traced], this checks out:
+
+- the flex's **14** is OLED CLK, which meets the board's B2 (SCLK);
+- the flex's **16** is ground, which meets the board's B1 (GND);
+- the flex's **2** is also ground, and meets the board's unconnected B8.
+
+The other way along the row would put the flex's 14 on the unconnected B7, and swapping the rows would put its
+grounded 2 or 16 on MOSI.
 
 Probing the 0.4 mm contacts directly is unreliable. The header's metal fittings sit in line with its rows, at each
 end, and look like contacts: seen from the back, each row shows 10 tails, a grounded fitting, the 8 contacts, then
