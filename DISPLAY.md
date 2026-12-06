@@ -198,8 +198,9 @@ Following the SSD1312 datasheet's application example for external VCC [DS], and
 | A7, A8, B7, B8 | leave open | |
 
 The Nano X's VCC measures 8.75 V at test pad 38 with the display unplugged, and 8.76 V with the display on, so the
-boost holds it under load. With the TLV61046A's 0.795 V feedback reference, that puts the
-R25/R26 divider at a ratio of about 10 [likely, not read off the parts].
+boost holds it under load. The TLV61046A sets its output with a divider to its FB pin, VCC = 0.795 V x (1 + R25/R26)
+[DS]. In place, R25 reads 0.995 Mohm and R26 99.66 kohm [traced], so 1 Mohm and 100 kohm: that gives 8.73 V,
+within 0.3% of the measured 8.75 V. To set your own VCC, change R25.
 
 R33 reads 564 kohm in place, from test pad 39 to ground with the display unplugged [traced], so likely a 560 kohm
 part. With IREF at 6.69 V, the reference current is 6.69 V / 564 kohm = **11.9 uA**, at the top of the datasheet's
