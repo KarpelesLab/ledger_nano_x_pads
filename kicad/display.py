@@ -3,8 +3,8 @@ back of the board as in the Nano X, its flex plugged into the BTB connector.
 
 Sizes are measured on the module (see DISPLAY.md, Mechanical): glass 32 x 14 x 1.25 mm, polariser 28.6 mm
 wide, front glass 0.5 mm, flex 11.45 mm wide and 6.25 mm long past the glass, flush with the glass's top
-edge, metal plate 4.5 x 9.15 mm, flush with the flex's bottom edge, so centred on the glass's height, with a
-tab above it holding a round hole (img/display/front.jpg). The rest is inferred, so the placement is approximate
+edge, metal plate 4.5 x 9.15 mm, flush with the flex's bottom edge, so centred on the glass's height; above
+it, the flex has a round hole (img/display/front.jpg). The rest is inferred, so the placement is approximate
 (about a millimetre):
 
   - the header sits behind the plate, centred on the glass's height, and lands on the centre of the board's BTB
@@ -102,24 +102,23 @@ def model():
     low_h = MATED + FLEX_T / 2
     end = GLASS_W + FLEX_LEN
     path = [(GLASS_W, top_h), (GLASS_W + .5, top_h - .15), (GLASS_W + 1.2, (top_h + low_h) / 2),
-            (GLASS_W + 1.9, low_h + .15), (GLASS_W + 2.4, low_h), (end, low_h)]
+            (GLASS_W + 1.9, low_h + .15), (GLASS_W + 2.4, low_h)]
     _, y0 = xy(*at(0, 0))
     _, y1 = xy(*at(0, FLEX_W))
     out.append(dict(t="ribbon", along="x", y=sorted([y0, y1]),
                     path=[[round(xy(*at(u, 0))[0], 3), round(BOT - hh, 3)] for u, hh in path],
                     color="#2a2418", title=flex_title, notes=flex_notes))
-    # the metal plate that stiffens the flex over the header, and the tab above it with its round hole: from
-    # front.jpg, the tab spans the flex's top 2.3 mm, about 1 mm further towards the glass than the plate
+    # the flat end of the flex, over the header, with its round hole above the plate (front.jpg)
     pu0 = PLATE_U1 - PLATE_W
-    pz = z(MATED + FLEX_T, MATED + FLEX_T + PLATE_T)
-    out.append(dict(t="slab", poly=rect(pu0, PLATE_V0, PLATE_U1, FLEX_W), z=pz, color="#c9c9c6", metal=True,
-                    title="Stiffener plate", notes="Metal plate on the flex, behind the connector header; "
-                    "4.5 x 9.15 mm, flush with the flex's bottom edge"))
     hole_c = (pu0 + PLATE_W / 2 - .3, 1.0)
     hole = [xy(*at(hole_c[0] + .6 * math.cos(a), hole_c[1] + .6 * math.sin(a))) for a in (k * math.pi / 8 for k in range(16))]
-    out.append(dict(t="slab", poly=rect(pu0 - 1.0, 0, PLATE_U1 - .4, PLATE_V0), holes=[hole], z=pz, color="#c9c9c6",
-                    metal=True, title="Stiffener plate", notes="Tab of the plate above the connector, with a round "
-                    "hole"))
+    out.append(dict(t="slab", poly=rect(GLASS_W + 2.4, 0, end, FLEX_W), holes=[hole], z=z(MATED, MATED + FLEX_T),
+                    color="#2a2418", title=flex_title, notes=flex_notes))
+    # the metal plate that stiffens the flex over the header
+    out.append(dict(t="slab", poly=rect(pu0, PLATE_V0, PLATE_U1, FLEX_W),
+                    z=z(MATED + FLEX_T, MATED + FLEX_T + PLATE_T), color="#c9c9c6", metal=True,
+                    title="Stiffener plate", notes="Metal plate on the flex, behind the connector header; "
+                    "4.5 x 9.15 mm, flush with the flex's bottom edge"))
     return out
 
 

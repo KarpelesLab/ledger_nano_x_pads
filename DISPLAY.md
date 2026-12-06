@@ -56,10 +56,9 @@ the pixel pitch, the 128 x 64 pixels take about 26 x 11 mm, which fits under the
 [likely]. Lighting the panel (all pixels on, command A5h) would confirm the active area and where it sits.
 
 On the flex, the metal plate faces front, flush with the flex's bottom edge, which centres it on the glass's
-height; above it, a tab of the same metal spans the rest of the flex's width and holds a round hole. The Hirose
-header is on the other side of the plate, facing back, centred with it. So the connector is centred on the
-display's height; on the Nano X the board's connector is centred on the board's width (to within 0.15 mm), so
-the display sits centred on the board. The plate stiffens the flex behind the connector.
+height; above it, the flex itself has a round hole. The Hirose header is on the other side of the plate, facing
+back, centred with it. So the connector is centred on the display's height; on the Nano X the board's connector
+is centred on the board's width (to within 0.15 mm), so the display sits centred on the board. The plate stiffens the flex behind the connector.
 
 The flex is silkscreened with contact numbers around the header: 1 and 2 at one end, 15 and 16 at the other, odd
 numbers in one row and even in the other. Beyond the end contacts, each row also has a tail of the header's
