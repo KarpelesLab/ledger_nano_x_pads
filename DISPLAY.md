@@ -74,7 +74,6 @@ Not measured yet:
 
 - where the active area sits under the polariser, and the pixel pitch, measured with the panel lit;
 - where the header sits on the back of the plate, in mm;
-- a continuity check of the flex's VDD and GND contacts, to confirm the mating (see [Orientation](#orientation));
 - thicknesses of the flex, plate and header, and how the flex folds in the Nano X.
 
 ## Connector
@@ -165,13 +164,14 @@ So the flex's numbering runs opposite to the board's along the connector, with t
 board pin 16 - n (odd n) or 18 - n (even n), as in the Flex columns of the [pinout](#pinout). Why the flex joins two
 contacts the board does not use is not known.
 
-With a continuity meter on an unplugged display, this predicts [likely]:
+A continuity tester finds **no** join between the flex's 5 and 13 (the board's two 3.3 V contacts) or between its
+9 and 16 (the board's two GND contacts) [traced]. So the module does not join them itself: the board does. That
+fits the SSD1312 datasheet, which has two grounds, VSS and the analog ground VLSS, and asks for them to be joined
+on the PCB at one point rather than on the glass [DS]. The two GND contacts are likely VSS and VLSS, and the two
+3.3 V contacts likely VDD and another pin tied high [likely]. A continuity check therefore cannot confirm the
+orientation; it rests on the 2-4 join above.
 
-1. The flex's **5 and 13** (VDD, the board's A6 and A2) are shorted together.
-2. The flex's **9 and 16** (GND, the board's A4 and B1) and the header's metal hold-downs read as one net.
-
-These joins are not visible, so they would be under the header or on the glass. Lay out your receptacle by the
-table: the flex's 15/16 end goes to your A1/B1 end.
+Lay out your receptacle by the table: the flex's 15/16 end goes to your A1/B1 end.
 
 ## Circuit for your board
 
@@ -179,8 +179,8 @@ Following the SSD1312 datasheet's application example for external VCC [DS], and
 
 | Pin | Connect to | Value |
 |---|---|---|
-| VDD (A2, A6) | 3.3 V | decouple at the connector; the datasheet example uses 1 uF |
-| GND (B1, A4, hold-downs) | ground | |
+| VDD (A2, A6) | 3.3 V | join both on your board, the module does not; decouple at the connector, the datasheet example uses 1 uF |
+| GND (B1, A4, hold-downs) | ground | join both on your board, the module does not |
 | VCC (B6) | output of a boost converter (the Nano X uses a TI TLV61046A) | 7.5 to 16.5 V; the Nano X uses 8.75 V, the datasheet example 12 V with 2.2 uF to ground |
 | VCOMH (A5) | capacitor to ground | datasheet example 2.2 uF |
 | IREF (B5) | resistor to ground | R = (VCC - 2 V) / 10 uA: about 680 kohm at the Nano X's 8.75 V, 1 Mohm at 12 V |
