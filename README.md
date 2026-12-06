@@ -68,7 +68,7 @@ not confirmed; the others were measured or follow from what the pad connects to.
 | Path | Contents |
 |---|---|
 | `flip.html` | Photo viewer |
-| `img/` | Photos of both sides, with and without components, aligned to the same pixel grid; `xray.png`, an X-ray mosaic of the whole board, seen from the back like the photos; `se1_die/`, microscope photos of the decapped secure element die, a 50x overview and four 100x quarters, in the die's own orientation (ST logo top left) |
+| `img/` | Photos of both sides, with and without components, aligned to the same pixel grid; `xray.png`, an X-ray mosaic of the whole board, seen from the back like the photos; `display/`, photos of the display module (see DISPLAY.md); `se1_die/`, microscope photos of the decapped secure element die, a 50x overview and four 100x quarters, in the die's own orientation (ST logo top left) |
 | `traces.js` | Traced nets: segments per side, vias, ground connection points, names and purposes |
 | `pads.js` | The 40 test pads and their signal names |
 | `components.js`, `passives.js` | Chips, connectors and other parts; resistors and capacitors |

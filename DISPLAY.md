@@ -38,8 +38,16 @@ its short side.
 | Flex length | 6.25 mm, including the metal cover and the connector |
 | Metal cover over the connector | 9.15 x 4.5 mm |
 
-The polariser covers all but 3.4 mm of the glass's width. The pixels lie under the polariser; the uncovered strip
-likely carries the controller chip and the flex bond, as is usual for chip-on-glass panels [likely].
+The polariser covers all but 3.4 mm of the glass's width, a strip along one short edge. The flex leaves the glass
+from that same short edge, and the strip is covered in black tape where the flex bonds to the glass; the controller
+chip is likely under it, as is usual for chip-on-glass panels [likely]. Past the glass edge the flex carries a
+metal plate with a round hole. The flex is printed with a code that differs from one module to the next, so it
+does not identify the panel model.
+
+![Display module, front](img/display/front.jpg)
+
+Front of the module: polariser on the left, the uncovered strip and flex bond on the right, then the metal plate on
+the flex. The glass's 32 mm width is measured in [img/display/front_caliper.jpg](img/display/front_caliper.jpg).
 
 Not measured yet:
 
