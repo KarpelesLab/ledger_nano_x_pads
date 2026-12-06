@@ -59,7 +59,8 @@ On the flex, the metal plate faces front, with a round hole near its top; the Hi
 of the plate, facing back. The plate stiffens the flex behind the connector.
 
 The flex is silkscreened with contact numbers around the header: 1 and 2 at one end, 15 and 16 at the other, odd
-numbers in one row and even in the other. The even ones meet the board's row B, and the 15/16 end most
+numbers in one row and even in the other. Beyond the end contacts, each row also has a tail of the header's
+grounded metal fittings, which looks like one more contact. The even ones meet the board's row B, and the 15/16 end most
 likely meets the board's pin 1 end (see [Orientation](#orientation)).
 
 ![The header on the back of the flex, with its contact numbers](img/display/flex_connector.jpg)
@@ -163,8 +164,10 @@ with the rows kept, the mirror must run along them. So flex contact n meets boar
 (even n), as in the Flex columns of the [pinout](#pinout): the flex's 15/16 end goes to the board's A1/B1 end.
 Seeing which end of the flex sits nearer test pad 39 when mated on the Nano X would confirm it.
 
-Probing the 0.4 mm contacts directly is unreliable: continuity readings taken on the flex's header contradicted each
-other and the working board. Measure from the board's test pads with the display plugged in instead; with the
+Probing the 0.4 mm contacts directly is unreliable. The header's metal fittings sit in line with its rows, at each
+end, and look like contacts: seen from the back, each row shows 10 tails, a grounded fitting, the 8 contacts, then
+another grounded fitting [traced]. Taking fittings for contacts gave continuity readings that contradicted the
+working board. Measure from the board's test pads with the display plugged in instead; with the
 display plugged, OLED CLK (test pad 34) reads about 180 kohm to ground, and about 1 Mohm with it unplugged
 [traced], so the flex does not short it.
 
