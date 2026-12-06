@@ -59,8 +59,8 @@ On the flex, the metal plate faces front, with a round hole near its top; the Hi
 of the plate, facing back. The plate stiffens the flex behind the connector.
 
 The flex is silkscreened with contact numbers around the header: 1 and 2 at one end, 15 and 16 at the other, odd
-numbers in one row and even in the other. Which of them meets the board's pin 1 is not settled (see
-[Orientation](#orientation)).
+numbers in one row and even in the other. The even ones meet the board's row B, and the 15/16 end most
+likely meets the board's pin 1 end (see [Orientation](#orientation)).
 
 ![The header on the back of the flex, with its contact numbers](img/display/flex_connector.jpg)
 
@@ -121,7 +121,7 @@ number.
 
 Top view of the **receptacle on your board** (same view as the footprint table: row A at X -1.09, position 1 at
 Y -1.4). The Flex columns give the number printed on the display's flex next to the contact that would mate with
-it; that mapping is **unconfirmed** (see [Orientation](#orientation)).
+it; that mapping is likely but not yet confirmed (see [Orientation](#orientation)).
 
 | Y (mm) | Row A | Flex | Signal | Row B | Flex | Signal |
 |---|---|---|---|---|---|---|
@@ -146,34 +146,31 @@ VCOMH and IREF are confirmed by measurement with the display plugged in and on [
 
 "Not connected" means nothing on the Nano X board reaches those pads; the flex may still use them.
 
-The **header on the display flex** mates face down, and which of its printed numbers meets which board contact is
-not settled yet; see [Orientation](#orientation).
+The **header on the display flex** mates face down: its even contacts meet row B, and its 15/16 end most likely
+meets the A1/B1 end; see [Orientation](#orientation).
 
 ## Orientation
 
 Because the connector is not polarized, check which way your flex goes before powering it.
 
-**Which way the flex mates is not settled.** The flex is printed with its own contact numbers around the header:
-1 and 2 at one end, 15 and 16 at the other, odd in one row and even in the other (see [Mechanical](#mechanical)).
-On the flex, its **2 and 4** are joined, and so are its **14 and 16** [traced]. Mating face to face mirrors one
-numbering against the other, either across the rows or along them, and neither fits both joins:
+The flex is printed with its own contact numbers around the header: 1 and 2 at one end, 15 and 16 at the other,
+odd in one row and even in the other (see [Mechanical](#mechanical)). On the Nano X, the flex's even contacts mate
+with the receptacle row nearer the end of the board [traced], which is row B: even meets even.
 
-- across the rows, the flex's 2 and 4 would meet the board's MOSI and VDD;
-- along them, the flex's 2 and 4 meet the board's unconnected B8 and B7, but its 14 and 16 meet the board's SCLK
-  and GND.
+Along the rows, the numbering most likely runs the other way [likely]. Each numbering reads the same way seen from
+its own contact side (1 and 2 at the top, odd on the left), and mating face to face mirrors one against the other;
+with the rows kept, the mirror must run along them. So flex contact n meets board pin 16 - n (odd n) or 18 - n
+(even n), as in the Flex columns of the [pinout](#pinout): the flex's 15/16 end goes to the board's A1/B1 end.
+Seeing which end of the flex sits nearer test pad 39 when mated on the Nano X would confirm it.
 
-On the Nano X, the flex's even contacts mate with the receptacle row nearer the end of the board [traced], which is
-row B. So the rows are kept and the mirror runs along them, but the 14-16 join still puts SCLK on GND. So one of the observations is off: the board's
-pinout at the A1/B1 end, how the flex's numbers map to its contacts, or one of the joins. The header's metal
-fittings sit in line with its rows, at the ends, so an end contact and a fitting are easy to mistake for each other.
+Probing the 0.4 mm contacts directly is unreliable: continuity readings taken on the flex's header contradicted each
+other and the working board. Measure from the board's test pads with the display plugged in instead; with the
+display plugged, OLED CLK (test pad 34) reads about 180 kohm to ground, and about 1 Mohm with it unplugged
+[traced], so the flex does not short it.
 
-The Flex columns in the [pinout](#pinout) assume the mirror along the rows, flex contact n meeting board pin
-16 - n (odd n) or 18 - n (even n); they are **unconfirmed**.
-
-A continuity tester finds no join between the flex's 5 and 13, nor between its 9 and 16 [traced]. With the
-mapping above those would be the board's two 3.3 V contacts and its two GND contacts. The SSD1312 has two grounds,
-VSS and the analog ground VLSS, which its datasheet asks to be joined on the PCB rather than on the glass [DS], so
-separate contacts for them would be expected.
+The SSD1312 has two grounds, VSS and the analog ground VLSS, which its datasheet asks to be joined on the PCB rather
+than on the glass [DS]. The two GND contacts may be those two, and the board joins them; join both GND contacts and
+both 3.3 V contacts on your own board, as the Nano X does.
 
 ## Circuit for your board
 
@@ -181,8 +178,8 @@ Following the SSD1312 datasheet's application example for external VCC [DS], and
 
 | Pin | Connect to | Value |
 |---|---|---|
-| VDD (A2, A6) | 3.3 V | join both on your board, the module does not; decouple at the connector, the datasheet example uses 1 uF |
-| GND (B1, A4, hold-downs) | ground | join both on your board, the module does not |
+| VDD (A2, A6) | 3.3 V | join both on your board, as the Nano X does; decouple at the connector, the datasheet example uses 1 uF |
+| GND (B1, A4, hold-downs) | ground | join both on your board, as the Nano X does |
 | VCC (B6) | output of a boost converter (the Nano X uses a TI TLV61046A) | 7.5 to 16.5 V; the Nano X uses 8.75 V, the datasheet example 12 V with 2.2 uF to ground |
 | VCOMH (A5) | capacitor to ground | datasheet example 2.2 uF |
 | IREF (B5) | resistor to ground | R = (VCC - 2 V) / 10 uA: about 680 kohm at the Nano X's 8.75 V, 1 Mohm at 12 V |
