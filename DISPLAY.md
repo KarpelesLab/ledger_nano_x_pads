@@ -34,7 +34,7 @@ its short side.
 |---|---|
 | Glass | 32 mm wide, 14 mm high, 1.25 mm thick |
 | Polariser | 28.6 mm wide, 14 mm high (the full glass height) |
-| Flex | 44.5 mm wide |
+| Flex | 11.45 mm wide, along the glass's 14 mm short edge |
 | Flex length | 6.25 mm, including the metal cover and the connector |
 | Metal cover over the connector | 9.15 x 4.5 mm |
 
@@ -52,8 +52,7 @@ the flex. The glass's 32 mm width is measured in [img/display/front_caliper.jpg]
 Not measured yet:
 
 - where the active area sits under the polariser, and the pixel pitch;
-- which glass edge the flex leaves from, where along that edge, and how the 44.5 mm width and the 6.25 mm length
-  lie relative to the glass;
+- where along the short edge the flex sits, and how its 6.25 mm length is measured relative to the glass;
 - where the connector sits under its metal cover, and which way it faces;
 - thicknesses of the polariser, flex and cover, and the stack height with the flex folded as in the Nano X.
 
