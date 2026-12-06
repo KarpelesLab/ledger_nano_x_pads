@@ -59,7 +59,7 @@ not confirmed; the others were measured or follow from what the pad connects to.
 | 36 | OLED D/C |  |
 | 37 | OLED VCOMH | The OLED controller's VCOMH (COM deselect voltage): BTB pin 9, with C31 to ground. Measured 7.92 V with the display on, 0 V with it unplugged |
 | 38 | OLED VCC | The OLED panel supply (7.5 to 16.5 V for an SSD1312): output of the X10 TLV61046A boost converter, to BTB pin 12; measured 8.75 V with the display unplugged, 8.76 V with it on |
-| 39 | OLED IREF | The OLED controller's IREF, with R33 to ground setting the segment current. Measured 6.69 V with the display on (VCC - 2.07 V) and 0 V with it unplugged, as the SSD1312 holds this pin at VCC - 2 V |
+| 39 | OLED IREF | The OLED controller's IREF, with R33 (564 kohm, measured) to ground setting the segment current to 11.9 uA. Measured 6.69 V with the display on (VCC - 2.07 V) and 0 V with it unplugged, as the SSD1312 holds this pin at VCC - 2 V |
 | 40 | Right button |  |
 <!-- test-pads:end -->
 

@@ -193,15 +193,17 @@ Following the SSD1312 datasheet's application example for external VCC [DS], and
 | GND (B1, A4, hold-downs) | ground | join both on your board, as the Nano X does |
 | VCC (B6) | output of a boost converter (the Nano X uses a TI TLV61046A) | 7.5 to 16.5 V; the Nano X uses 8.75 V, the datasheet example 12 V with 2.2 uF to ground |
 | VCOMH (A5) | capacitor to ground | datasheet example 2.2 uF |
-| IREF (B5) | resistor to ground | R = (VCC - 2 V) / 10 uA: about 680 kohm at the Nano X's 8.75 V, 1 Mohm at 12 V |
+| IREF (B5) | resistor to ground | R = (VCC - 2 V) / IREF, for 10 +/- 2 uA. The Nano X uses 560 kohm (12 uA at its 8.76 V); 680 kohm gives 10 uA, 1 Mohm at 12 V |
 | MOSI, SCLK, CS#, D/C#, RES# | MCU SPI and GPIOs | 3.3 V logic (VDD level) |
 | A7, A8, B7, B8 | leave open | |
 
 The Nano X's VCC measures 8.75 V at test pad 38 with the display unplugged, and 8.76 V with the display on, so the
 boost holds it under load. With the TLV61046A's 0.795 V feedback reference, that puts the
-R25/R26 divider at a ratio of about 10 [likely, not read off the parts]. IREF sits at 6.69 V (test pad 39), so
-the reference current is 6.69 V / R33: about 680 kohm would give the datasheet's 10 uA. The C31 (VCOMH) and R33
-(IREF) values have not been measured; with a donor board you can read them in place, as both parts go to ground.
+R25/R26 divider at a ratio of about 10 [likely, not read off the parts].
+
+R33 reads 564 kohm in place, from test pad 39 to ground with the display unplugged [traced], so likely a 560 kohm
+part. With IREF at 6.69 V, the reference current is 6.69 V / 564 kohm = **11.9 uA**, at the top of the datasheet's
+10 +/- 2 uA. The C31 (VCOMH) value has not been measured.
 
 IREF sets the segment current: ISEG = (contrast / 255) x 48 x IREF, so 10 uA gives the maximum 480 uA at contrast
 255 [DS]. Keep the IREF resistor tied to VCC's actual value.
@@ -267,8 +269,8 @@ What that settles for this panel:
 - **Orientation: A1h with C0h**, 64 MUX, offset 0, DAh 10h. Ledger's screens are drawn into RAM upright (column 0
   on the left, page 0 at the top, bit 0 the top pixel of a byte), so with these settings the image comes out the
   right way round on the Nano X. The only setting that differs from the reset values is the segment remap (A1h).
-- **Contrast** stays around 40h, a quarter of the range: with IREF at 10 uA that is about 120 uA per segment
-  (formula above).
+- **Contrast** stays around 40h, a quarter of the range: with IREF at 11.9 uA that is about 145 uA per segment
+  (formula above), out of 570 uA at full contrast.
 - **Charge pump:** Ledger sends 8Dh 14h, the SSD1306's "charge pump on" value. On the SSD1312 the enable values
   are 12h, 52h, 72h and 92h, and 14h does not match any of them, though the datasheet's text and bit table disagree
   on which bit enables the pump [DS]. In any case the screen works with VCC from outside, and the measured 8.75 V

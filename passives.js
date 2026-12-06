@@ -69,7 +69,7 @@ window.PASSIVES = [
   {"id":"C32","kind":"C","side":"back","box":[4211,906,58,122],"axis":"v"},
   {"id":"C33","kind":"C","side":"back","box":[4524,1826,91,164],"axis":"v"},
   {"id":"C34","kind":"C","side":"back","box":[4648,1853,56,118],"axis":"v"},
-  {"id":"R33","kind":"R","side":"back","box":[4699,876,98,48],"axis":"h"},
+  {"id":"R33","kind":"R","side":"back","box":[4699,876,98,48],"axis":"h","notes":"OLED IREF resistor, test pad 39 to ground: reads 564 kohm in place with the display unplugged (likely 560 kohm), giving 11.9 uA at the measured 6.69 V"},
   {"id":"R34","kind":"R","side":"back","box":[4728,1863,48,98],"axis":"v"},
   {"id":"R35","kind":"R","side":"front","box":[1320,1960,35,67],"axis":"v","notes":"0201 resistor, added by hand after the automatic pass missed it"},
   {"id":"C35","kind":"C","side":"front","box":[976,1600,94,28],"axis":"h","notes":"Decoupling capacitor on STUSB4500L pin 23 (VREG_2V7, 1 uF typ. per datasheet) to ground; was R36, its body is dark brown rather than black. Added by hand"},
