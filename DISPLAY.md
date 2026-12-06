@@ -199,7 +199,7 @@ Following the SSD1312 datasheet's application example for external VCC [DS], and
 
 The Nano X's VCC measures 8.75 V at test pad 38 with the display unplugged, and 8.76 V with the display on, so the
 boost holds it under load. The TLV61046A sets its output with a divider to its FB pin, VCC = 0.795 V x (1 + R25/R26)
-[DS]. In place, R25 reads 0.995 Mohm and R26 99.66 kohm [traced], so 1 Mohm and 100 kohm: that gives 8.73 V,
+[DS]. Lifted off the board, R25 reads 0.995 Mohm and R26 99.66 kohm [traced], so 1 Mohm and 100 kohm: that gives 8.73 V,
 within 0.3% of the measured 8.75 V. To set your own VCC, change R25.
 
 R33 reads 564 kohm in place, from test pad 39 to ground with the display unplugged [traced], so likely a 560 kohm
