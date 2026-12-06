@@ -73,6 +73,10 @@ model.
 Front of the module: polariser on the left, the uncovered strip and flex bond on the right, then the metal plate on
 the flex. The glass's 32 mm width is measured in [img/display/front_caliper.jpg](img/display/front_caliper.jpg).
 
+The [3D viewer](https://karpeleslab.github.io/ledger_nano_x_pads/kicad/viewer3d.html) shows the module in place
+over the back of the board, built from these sizes (`kicad/display.py`). Its position is approximate: the header
+is assumed behind the middle of the plate, the glass centred on the board's width and standing 1.5 mm off it.
+
 Not measured yet:
 
 - where the active area sits under the polariser, and the pixel pitch, measured with the panel lit;

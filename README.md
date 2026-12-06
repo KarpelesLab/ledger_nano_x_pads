@@ -8,7 +8,8 @@ chips, and a KiCad reconstruction of the whole board.
 - [Photo viewer](https://karpeleslab.github.io/ledger_nano_x_pads/flip.html): photos of both sides, with and
   without components, overlaid with every traced net, test pad and part; hover anything for details.
 - [3D viewer](https://karpeleslab.github.io/ledger_nano_x_pads/kicad/viewer3d.html): the KiCad reconstruction
-  with every part and its marking; hover a track, pad or chip to light up its net.
+  with every part and its marking, and the display module in place over the back; hover a track, pad or chip
+  to light up its net.
 
 This is a reconstruction from photos, not the manufacturer's design: inner layers are assumed, footprints are
 approximate, and names ending in "?" are likely but not confirmed.
@@ -73,6 +74,7 @@ not confirmed; the others were measured or follow from what the pad connects to.
 | `pads.js` | The 40 test pads and their signal names |
 | `components.js`, `passives.js` | Chips, connectors and other parts; resistors and capacitors |
 | `kicad/` | KiCad project generated from the data above, plus the 3D viewer and the scripts that build them |
+| `kicad/display.py`, `kicad/display.js` | Approximate 3D model of the display module for the 3D viewer, from its measurements in DISPLAY.md |
 | `kicad/se1_ct.js` | Model of the secure element from an X-ray CT scan, which the 3D viewer loads when zoomed in on it |
 | `kicad/se1_die.jpg` | Photo of the secure element die's top metal layer (the ST K500A die), stitched from the four 100x shots in `img/se1_die/`, cropped to the die edge and turned to match the CT model; the 3D viewer lays it on the die of the CT model |
 | `index.html` | Landing page of the published site |

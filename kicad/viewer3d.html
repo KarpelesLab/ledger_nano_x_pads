@@ -46,6 +46,7 @@
   <label><input type="checkbox" id="opt-parts" checked> Components</label>
   <label><input type="checkbox" id="opt-pours" checked> Ground pours</label>
   <label><input type="checkbox" id="opt-tracks" checked> Tracks and vias</label>
+  <label><input type="checkbox" id="opt-display" checked> Display module (back)</label>
   <label>Implant overlay
     <select id="implant">
       <option value="">none</option>
@@ -64,6 +65,7 @@
 <div id="tip" hidden></div>
 <script src="scene.js"></script>
 <script src="implants.js"></script>
+<script src="display.js"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -264,23 +266,26 @@ for (const p of S.parts) {
   register(mesh, { kind: 'part', ref: p.ref, part: p });
 }
 
-// ---- implants: approximate models of the hardware implants found in Nano X devices, from implants.js ----
+// ---- implants: approximate models of the hardware implants found in Nano X devices, from implants.js, and the
+// display module, from display.js, built from the same pieces ----
 
 const implantGroups = {};
-const implantInfo = info => ({ kind: 'implant', ...info });
 function buildImplant(key) {
-  const spec = window.IMPLANTS?.[key];
+  return buildModel(window.IMPLANTS?.[key], spec => ({ kind: 'implant', implant: spec.name }));
+}
+function buildModel(spec, infoOf) {
   const g = new THREE.Group();
   if (!spec) return g;
   const material = (p) => {
-    const m = new THREE.MeshStandardMaterial({ color: p.color, roughness: .5, metalness: p.color === '#cfcfcc' || p.color === '#c9c9c6' ? .6 : .1,
+    const metal = p.metal || p.color === '#cfcfcc' || p.color === '#c9c9c6';
+    const m = new THREE.MeshStandardMaterial({ color: p.color, roughness: metal ? .35 : .5, metalness: metal ? .6 : .1,
                                                side: THREE.DoubleSide });
     if (p.opacity !== undefined && p.opacity < 1) { m.transparent = true; m.opacity = p.opacity; m.depthWrite = false; }
     return m;
   };
   for (const p of spec.parts) {
     let mesh;
-    const info = implantInfo({ implant: spec.name, title: p.title, notes: p.notes });
+    const info = { ...infoOf(spec), title: p.title, notes: p.notes };
     if (p.t === 'slab') {
       const sh = shapeOf(p.poly);
       for (const h of p.holes || []) sh.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y))));
@@ -333,6 +338,9 @@ function buildImplant(key) {
   return g;
 }
 for (const key of Object.keys(window.IMPLANTS || {})) implantGroups[key] = buildImplant(key);
+const displayGroup = buildModel(window.DISPLAY_MODULE, () => ({ kind: 'display' }));
+displayGroup.visible = !!window.DISPLAY_MODULE;
+if (!window.DISPLAY_MODULE) $('opt-display').disabled = true;
 if (!window.IMPLANTS) $('implant').disabled = true;
 $('implant').onchange = e => {
   for (const [k, g] of Object.entries(implantGroups)) g.visible = k === e.target.value;
@@ -367,6 +375,7 @@ $('angle').onclick = () => view('angle');
 $('opt-parts').onchange = e => groups.parts.visible = e.target.checked;
 $('opt-pours').onchange = e => groups.pours.visible = e.target.checked;
 $('opt-tracks').onchange = e => groups.tracks.visible = e.target.checked;
+$('opt-display').onchange = e => displayGroup.visible = e.target.checked;
 
 // ---- hover ----
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
@@ -394,6 +403,9 @@ function describe(u) {
   if (u.kind === 'implant') {
     return `<b>${esc(u.title)}</b> <span class="meta">implant · ${esc(u.implant)}</span>` + (u.notes ? `<p>${esc(u.notes)}</p>` : '');
   }
+  if (u.kind === 'display') {
+    return `<b>${esc(u.title)}</b> <span class="meta">display module · back</span>` + (u.notes ? `<p>${esc(u.notes)}</p>` : '');
+  }
   if (u.kind === 'part') {
     const p = u.part, pads = S.pads.filter(q => q.ref === p.ref && q.net);
     return `<b>${esc(p.ref)}</b> <span class="meta">${esc(p.title)}${p.package ? ' · ' + esc(p.package) : ''} · ${p.side}</span>` +
@@ -420,7 +432,7 @@ function inspect(x, y) {
   const hit = pick(x, y), tip = $('tip');
   if (!hit) { light([]); tip.hidden = true; return; }
   const u = hit.object.userData;
-  light(u.kind === 'implant' ? [hit.object] : u.kind === 'part' ? byRef.get(u.ref) : u.net && u.net !== 'GND' ? byNet.get(u.net) : [hit.object]);
+  light(u.kind === 'implant' || u.kind === 'display' ? [hit.object] : u.kind === 'part' ? byRef.get(u.ref) : u.net && u.net !== 'GND' ? byNet.get(u.net) : [hit.object]);
   tip.innerHTML = describe(u);
   tip.hidden = false;
   tip.scrollTop = 0;
@@ -593,7 +605,7 @@ function updateCt() {
 
 $('loading').remove();
 renderer.setAnimationLoop(() => { controls.update(); updateCt(); renderer.render(scene, camera); });
-window.__viewer = { camera, controls, view, pickable, implantGroups, ct };
+window.__viewer = { camera, controls, view, pickable, implantGroups, displayGroup, ct };
 </script>
 </body>
 </html>
