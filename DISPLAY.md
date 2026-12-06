@@ -57,7 +57,9 @@ the pixel pitch, the 128 x 64 pixels take about 26 x 11 mm, which fits under the
 
 On the flex, the metal plate faces front, flush with the flex's bottom edge, which centres it on the glass's
 height; above it, a tab of the same metal spans the rest of the flex's width and holds a round hole. The Hirose
-header is on the other side of the plate, facing back, centred with it. The plate stiffens the flex behind the connector.
+header is on the other side of the plate, facing back, centred with it. So the connector is centred on the
+display's height; on the Nano X the board's connector is centred on the board's width (to within 0.15 mm), so
+the display sits centred on the board. The plate stiffens the flex behind the connector.
 
 The flex is silkscreened with contact numbers around the header: 1 and 2 at one end, 15 and 16 at the other, odd
 numbers in one row and even in the other. Beyond the end contacts, each row also has a tail of the header's
@@ -76,8 +78,8 @@ the flex. The glass's 32 mm width is measured in [img/display/front_caliper.jpg]
 
 The [3D viewer](https://karpeleslab.github.io/ledger_nano_x_pads/kicad/viewer3d.html) shows the module in place
 over the back of the board, built from these sizes (`kicad/display.py`). Its position is approximate: the header
-sits behind the middle of the plate, on the board's BTB connector, and the glass is assumed to stand 1.5 mm off
-the board.
+sits on the board's BTB connector, which centres the display on the board's width; only the glass's height off
+the board, 1.5 mm, is assumed.
 
 Not measured yet:
 

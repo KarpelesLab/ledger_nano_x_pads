@@ -7,7 +7,8 @@ edge, metal plate 4.5 x 9.15 mm, flush with the flex's bottom edge, so centred o
 tab above it holding a round hole (img/display/front.jpg). The rest is inferred, so the placement is approximate
 (about a millimetre):
 
-  - the header sits behind the middle of the metal plate, and lands on the centre of the board's BTB connector;
+  - the header sits behind the plate, centred on the glass's height, and lands on the centre of the board's BTB
+    connector, which is centred on the board's width: so the display is centred on the board too;
   - the glass stands 1.5 mm off the board: Specimen B's implant fits a 1.3 mm modem module between them;
   - the controller die and the flex bond sit on the back of the front glass's uncovered strip, as seen through
     it under the microscope (img/display/glass_bond.jpg).
@@ -35,9 +36,10 @@ PLATE_W, PLATE_H = 4.5, 9.15
 # the plate: flush with the flex's bottom edge, its right edge .2 mm short of the flex's end (front.jpg)
 PLATE_U1 = GLASS_W + FLEX_LEN - .2
 PLATE_V0 = FLEX_W - PLATE_H
-# where the header's centre sits on the module (u, v): behind the middle of the plate; and where it lands on the
-# board: the BTB's centre
-HEADER = (PLATE_U1 - PLATE_W / 2, PLATE_V0 + PLATE_H / 2)
+# where the header's centre sits on the module (u, v): behind the plate, centred on the glass's height (the plate
+# flush with the flex's bottom edge is centred to within 0.13 mm, inside the measurements' error); and where it
+# lands on the board: the BTB's centre, itself 0.14 mm from the board's centreline
+HEADER = (PLATE_U1 - PLATE_W / 2, GLASS_H / 2)
 BTB_CENTRE_PX = (4542, 1420)
 
 # heights off the board's back face, mm: the stack from the board outwards
