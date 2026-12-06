@@ -27,22 +27,25 @@ Each fact is marked with where it comes from:
 
 ## Mechanical
 
-Measured with calipers on a Nano X display module [traced]. Width is along the glass's long side, height along
-its short side.
+Measured with calipers on a Nano X display module [traced]. Directions are as in the photo below: looking at the
+front (the polariser side), with the flex on the right. Width runs along the glass's long side, height along its
+short side.
 
 | Part | Dimension |
 |---|---|
-| Glass | 32 mm wide, 14 mm high, 1.25 mm thick |
-| Polariser | 28.6 mm wide, 14 mm high (the full glass height) |
-| Flex | 11.45 mm wide, along the glass's 14 mm short edge |
-| Flex length | 6.25 mm, including the metal cover and the connector |
-| Metal cover over the connector | 9.15 x 4.5 mm |
+| Glass assembly | 32 mm wide, 14 mm high, 1.25 mm thick in all (polariser, front glass, OLED, back glass) |
+| Front glass | 0.5 mm thick; the back glass looks slightly thinner, and the polariser is a thin film |
+| Polariser | 28.6 mm wide, 14 mm high (the full glass height), flush with the left edge |
+| Flex | 11.45 mm wide, 6.25 mm long including the metal plate and the connector; flush with the top edge of the glass |
+| Metal plate on the flex | 9.15 x 4.5 mm |
 
-The polariser covers all but 3.4 mm of the glass's width, a strip along one short edge. The flex leaves the glass
-from that same short edge, and the strip is covered in black tape where the flex bonds to the glass; the controller
-chip is likely under it, as is usual for chip-on-glass panels [likely]. Past the glass edge the flex carries a
-metal plate with a round hole. The flex is printed with a code that differs from one module to the next, so it
-does not identify the panel model.
+The polariser leaves a 3.4 mm strip of glass uncovered along the right edge. The flex leaves the glass from that
+edge, aligned with its top, so the 2.55 mm left over is at the bottom. The strip is covered in black tape where the
+flex bonds to the glass; the controller chip is likely under it, as is usual for chip-on-glass panels [likely].
+
+On the flex, the metal plate faces front, with a round hole near its top; the Hirose header is on the other side
+of the plate, facing back. The plate stiffens the flex behind the connector. The flex is printed with a code that
+differs from one module to the next, so it does not identify the panel model.
 
 ![Display module, front](img/display/front.jpg)
 
@@ -51,10 +54,10 @@ the flex. The glass's 32 mm width is measured in [img/display/front_caliper.jpg]
 
 Not measured yet:
 
-- where the active area sits under the polariser, and the pixel pitch;
-- where along the short edge the flex sits, and how its 6.25 mm length is measured relative to the glass;
-- where the connector sits under its metal cover, and which way it faces;
-- thicknesses of the polariser, flex and cover, and the stack height with the flex folded as in the Nano X.
+- where the active area sits under the polariser, and the pixel pitch: black on black, it cannot be seen with the
+  panel off, so it needs the panel lit (all pixels on, command A5h);
+- where the header sits on the back of the plate, and which of its ends is A1;
+- thicknesses of the flex, plate and header, and how the flex folds in the Nano X.
 
 ## Connector
 
