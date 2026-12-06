@@ -41,10 +41,28 @@ short side.
 
 The polariser leaves a 3.4 mm strip of glass uncovered along the right edge. The flex leaves the glass from that
 edge, aligned with its top, so the 2.55 mm left over is at the bottom. The strip is covered in black tape where the
-flex bonds to the glass; the controller chip is likely under it, as is usual for chip-on-glass panels [likely].
+flex bonds to the glass. With the tape off, a microscope shows what it hid [traced]:
+
+- the controller die, chip-on-glass: a narrow strip along the edge, seen through the glass, with the panel's row
+  and column lines fanning into it from the left;
+- the flex bonded to the glass beside it, with about 30 fingers;
+- the pixel matrix at the edge of the polariser, visible under magnification as a fine grid.
+
+![Under the tape: controller die, flex bond and the edge of the pixel matrix](img/display/glass_bond.jpg)
+
+The grid repeats every 0.20 mm across the width and every 0.18 mm across the height. That is a rough measure from
+the photo, scaled from the 4.5 mm width of the metal plate in the same shot, so within about 10%. If the grid is
+the pixel pitch, the 128 x 64 pixels take about 26 x 11 mm, which fits under the 28.6 x 14 mm polariser
+[likely]. Lighting the panel (all pixels on, command A5h) would confirm the active area and where it sits.
 
 On the flex, the metal plate faces front, with a round hole near its top; the Hirose header is on the other side
-of the plate, facing back. The plate stiffens the flex behind the connector. The flex is printed with a code that
+of the plate, facing back. The plate stiffens the flex behind the connector.
+
+The flex is silkscreened with contact numbers around the header: 1 and 2 at one end, 15 and 16 at the other, odd
+numbers in one row and even in the other. That is the scheme this repo assumed for the receptacle, but it has
+not been checked that the flex's 1 mates with the board's pin 1 (see [Orientation](#orientation)).
+
+![The header on the back of the flex, with its contact numbers](img/display/flex_connector.jpg) The flex is printed with a code that
 differs from one module to the next, so it does not identify the panel model.
 
 ![Display module, front](img/display/front.jpg)
@@ -54,9 +72,9 @@ the flex. The glass's 32 mm width is measured in [img/display/front_caliper.jpg]
 
 Not measured yet:
 
-- where the active area sits under the polariser, and the pixel pitch: black on black, it cannot be seen with the
-  panel off, so it needs the panel lit (all pixels on, command A5h);
-- where the header sits on the back of the plate, and which of its ends is A1;
+- where the active area sits under the polariser, and the pixel pitch, measured with the panel lit;
+- where the header sits on the back of the plate, in mm;
+- whether the flex's contact 1 mates with the board's pin 1;
 - thicknesses of the flex, plate and header, and how the flex folds in the Nano X.
 
 ## Connector
@@ -141,6 +159,10 @@ unpowered display is enough; on the header's contacts:
 Turned by 180 degrees, VDD would sit at B3 and B7 instead, so those two checks fix the orientation. They rest on
 the flex joining its own VDD and GND contacts, which is usual but has not been tested on a Nano X flex. Then place
 your receptacle so that the display lies where you want it with A1 at the matching end.
+
+The flex's own contact numbers (see [Mechanical](#mechanical)) make the check quick. If the flex's **3 and 11**
+are shorted, and its **2 and 7** with the hold-downs, its numbering matches this repo's: its contact 1 is A1
+(MOSI). If its **6 and 14** are shorted instead, it is the other way round.
 
 ## Circuit for your board
 
