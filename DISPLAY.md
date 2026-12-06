@@ -162,7 +162,8 @@ numbering against the other, either across the rows or along them, and neither f
 - along them, the flex's 2 and 4 meet the board's unconnected B8 and B7, but its 14 and 16 meet the board's SCLK
   and GND.
 
-Either way two signals the Nano X keeps apart would be joined. So one of the observations is off: the board's
+On the Nano X, the flex's even contacts mate with the receptacle row nearer the end of the board [traced], which is
+row B. So the rows are kept and the mirror runs along them, but the 14-16 join still puts SCLK on GND. So one of the observations is off: the board's
 pinout at the A1/B1 end, how the flex's numbers map to its contacts, or one of the joins. The header's metal
 fittings sit in line with its rows, at the ends, so an end contact and a fitting are easy to mistake for each other.
 
