@@ -3,11 +3,11 @@ back of the board as in the Nano X, its flex plugged into the BTB connector.
 
 Sizes are measured on the module (see DISPLAY.md, Mechanical): glass 32 x 14 x 1.25 mm, polariser 28.6 mm
 wide, front glass 0.5 mm, flex 11.45 mm wide and 6.25 mm long past the glass, flush with the glass's top
-edge, metal plate 4.5 x 9.15 mm with a round hole near its top. The rest is inferred, so the placement is
-approximate (about a millimetre):
+edge, metal plate 4.5 x 9.15 mm, flush with the flex's bottom edge, so centred on the glass's height, with a
+tab above it holding a round hole (img/display/front.jpg). The rest is inferred, so the placement is approximate
+(about a millimetre):
 
-  - the header sits behind the middle of the metal plate along the flex, and the glass is centred on the
-    board's width, which puts the header 6.65 mm below the glass's top edge;
+  - the header sits behind the middle of the metal plate, and lands on the centre of the board's BTB connector;
   - the glass stands 1.5 mm off the board: Specimen B's implant fits a 1.3 mm modem module between them;
   - the controller die and the flex bond sit on the back of the front glass's uncovered strip, as seen through
     it under the microscope (img/display/glass_bond.jpg).
@@ -32,8 +32,12 @@ GLASS_W, GLASS_H = 32.0, 14.0
 POL_W = 28.6
 FLEX_W, FLEX_LEN = 11.45, 6.25
 PLATE_W, PLATE_H = 4.5, 9.15
-# where the header's centre sits on the module (u, v), and where it lands on the board: the BTB's centre
-HEADER = (FLEX_LEN - .4 - PLATE_W / 2 + GLASS_W, 6.65)
+# the plate: flush with the flex's bottom edge, its right edge .2 mm short of the flex's end (front.jpg)
+PLATE_U1 = GLASS_W + FLEX_LEN - .2
+PLATE_V0 = FLEX_W - PLATE_H
+# where the header's centre sits on the module (u, v): behind the middle of the plate; and where it lands on the
+# board: the BTB's centre
+HEADER = (PLATE_U1 - PLATE_W / 2, PLATE_V0 + PLATE_H / 2)
 BTB_CENTRE_PX = (4542, 1420)
 
 # heights off the board's back face, mm: the stack from the board outwards
@@ -102,15 +106,18 @@ def model():
     out.append(dict(t="ribbon", along="x", y=sorted([y0, y1]),
                     path=[[round(xy(*at(u, 0))[0], 3), round(BOT - hh, 3)] for u, hh in path],
                     color="#2a2418", title=flex_title, notes=flex_notes))
-    # the metal plate that stiffens the flex over the header, with its round hole
-    pu0 = end - .4 - PLATE_W
-    pv0 = .6
-    hole_c = (pu0 + PLATE_W / 2, pv0 + 1.1)
-    hole = [xy(*at(hole_c[0] + .55 * math.cos(a), hole_c[1] + .55 * math.sin(a))) for a in (k * math.pi / 8 for k in range(16))]
-    out.append(dict(t="slab", poly=rect(pu0, pv0, pu0 + PLATE_W, pv0 + PLATE_H), holes=[hole],
-                    z=z(MATED + FLEX_T, MATED + FLEX_T + PLATE_T), color="#c9c9c6", metal=True,
+    # the metal plate that stiffens the flex over the header, and the tab above it with its round hole: from
+    # front.jpg, the tab spans the flex's top 2.3 mm, about 1 mm further towards the glass than the plate
+    pu0 = PLATE_U1 - PLATE_W
+    pz = z(MATED + FLEX_T, MATED + FLEX_T + PLATE_T)
+    out.append(dict(t="slab", poly=rect(pu0, PLATE_V0, PLATE_U1, FLEX_W), z=pz, color="#c9c9c6", metal=True,
                     title="Stiffener plate", notes="Metal plate on the flex, behind the connector header; "
-                    "4.5 x 9.15 mm with a round hole"))
+                    "4.5 x 9.15 mm, flush with the flex's bottom edge"))
+    hole_c = (pu0 + PLATE_W / 2 - .3, 1.0)
+    hole = [xy(*at(hole_c[0] + .6 * math.cos(a), hole_c[1] + .6 * math.sin(a))) for a in (k * math.pi / 8 for k in range(16))]
+    out.append(dict(t="slab", poly=rect(pu0 - 1.0, 0, PLATE_U1 - .4, PLATE_V0), holes=[hole], z=pz, color="#c9c9c6",
+                    metal=True, title="Stiffener plate", notes="Tab of the plate above the connector, with a round "
+                    "hole"))
     return out
 
 
