@@ -59,8 +59,8 @@ On the flex, the metal plate faces front, with a round hole near its top; the Hi
 of the plate, facing back. The plate stiffens the flex behind the connector.
 
 The flex is silkscreened with contact numbers around the header: 1 and 2 at one end, 15 and 16 at the other, odd
-numbers in one row and even in the other. That is the scheme this repo assumed for the receptacle, but it has
-not been checked that the flex's 1 mates with the board's pin 1 (see [Orientation](#orientation)).
+numbers in one row and even in the other. Mated, they run opposite to this repo's numbering of the receptacle: the
+flex's 15 meets the board's pin 1 (see [Orientation](#orientation)).
 
 ![The header on the back of the flex, with its contact numbers](img/display/flex_connector.jpg) The flex is printed with a code that
 differs from one module to the next, so it does not identify the panel model.
@@ -74,7 +74,7 @@ Not measured yet:
 
 - where the active area sits under the polariser, and the pixel pitch, measured with the panel lit;
 - where the header sits on the back of the plate, in mm;
-- whether the flex's contact 1 mates with the board's pin 1;
+- a continuity check of the flex's VDD and GND contacts, to confirm the mating (see [Orientation](#orientation));
 - thicknesses of the flex, plate and header, and how the flex folds in the Nano X.
 
 ## Connector
@@ -119,19 +119,20 @@ row A, even = row B) and have **not** been checked against Hirose's own numberin
 number.
 
 Top view of the **receptacle on your board** (same view as the footprint table: row A at X -1.09, position 1 at
-Y -1.4):
+Y -1.4). The Flex columns give the number printed next to the contact that mates with it on the display's flex
+(see [Orientation](#orientation)).
 
-| Y (mm) | Row A | Signal | Row B | Signal |
-|---|---|---|---|---|
-| -1.4 | A1 (pin 1) | MOSI (SDIN) | B1 (pin 2) | GND |
-| -1.0 | A2 (pin 3) | VDD, 3.3 V | B2 (pin 4) | SCLK |
-| -0.6 | A3 (pin 5) | D/C# | B3 (pin 6) | RES# [likely] |
-| -0.2 | A4 (pin 7) | GND | B4 (pin 8) | CS# |
-| +0.2 | A5 (pin 9) | VCOMH | B5 (pin 10) | IREF |
-| +0.6 | A6 (pin 11) | VDD, 3.3 V | B6 (pin 12) | VCC, panel supply (high voltage) |
-| +1.0 | A7 (pin 13) | not connected | B7 (pin 14) | not connected |
-| +1.4 | A8 (pin 15) | not connected | B8 (pin 16) | not connected |
-| | hold-downs | GND | | |
+| Y (mm) | Row A | Flex | Signal | Row B | Flex | Signal |
+|---|---|---|---|---|---|---|
+| -1.4 | A1 (pin 1) | 15 | MOSI (SDIN) | B1 (pin 2) | 16 | GND |
+| -1.0 | A2 (pin 3) | 13 | VDD, 3.3 V | B2 (pin 4) | 14 | SCLK |
+| -0.6 | A3 (pin 5) | 11 | D/C# | B3 (pin 6) | 12 | RES# [likely] |
+| -0.2 | A4 (pin 7) | 9 | GND | B4 (pin 8) | 10 | CS# |
+| +0.2 | A5 (pin 9) | 7 | VCOMH | B5 (pin 10) | 8 | IREF |
+| +0.6 | A6 (pin 11) | 5 | VDD, 3.3 V | B6 (pin 12) | 6 | VCC, panel supply (high voltage) |
+| +1.0 | A7 (pin 13) | 3 | not connected | B7 (pin 14) | 4 | not connected |
+| +1.4 | A8 (pin 15) | 1 | not connected | B8 (pin 16) | 2 | not connected |
+| | hold-downs | | GND | | | |
 
 Where the [likely] entry comes from, on the Nano X [traced]: RES# goes to the main MCU, not the secure element.
 
@@ -144,25 +145,33 @@ VCOMH and IREF are confirmed by measurement with the display plugged in and on [
 
 "Not connected" means nothing on the Nano X board reaches those pads; the flex may still use them.
 
-The **header on the display flex** mates face down, so looking straight at its contacts the rows appear swapped
-left to right: A1 (MOSI) is then at the same end as before but on the right.
+The **header on the display flex** mates face down, so its own numbering runs the other way along the connector:
+the board's A1 (MOSI) meets the flex's contact 15, and the flex's contacts 1 and 2 meet the board's unconnected A8
+and B8. See [Orientation](#orientation) for how that was worked out.
 
 ## Orientation
 
-Because the connector is not polarized, check which way your flex goes before powering it. A continuity meter on an
-unpowered display is enough; on the header's contacts:
+Because the connector is not polarized, check which way your flex goes before powering it.
 
-1. The two **VDD** contacts (A2 and A6) should be shorted together on the flex: they are in the **same row**, at
-   positions 2 and 6.
-2. The two **GND** contacts (B1 and A4) and the header's metal hold-downs should read as one net.
+The flex is printed with its own contact numbers around the header: 1 and 2 at one end, 15 and 16 at the other,
+odd in one row and even in the other (see [Mechanical](#mechanical)). The only trace visible on the flex that joins
+two contacts joins its **2 and 4** [traced]. Mating face to face mirrors one numbering against the other, either
+across the rows or along them:
 
-Turned by 180 degrees, VDD would sit at B3 and B7 instead, so those two checks fix the orientation. They rest on
-the flex joining its own VDD and GND contacts, which is usual but has not been tested on a Nano X flex. Then place
-your receptacle so that the display lies where you want it with A1 at the matching end.
+- across the rows, the flex's 2 and 4 would meet the board's MOSI and VDD, which cannot be joined;
+- along them, they meet the board's B8 and B7, which the Nano X leaves unconnected.
 
-The flex's own contact numbers (see [Mechanical](#mechanical)) make the check quick. If the flex's **3 and 11**
-are shorted, and its **2 and 7** with the hold-downs, its numbering matches this repo's: its contact 1 is A1
-(MOSI). If its **6 and 14** are shorted instead, it is the other way round.
+So the flex's numbering runs opposite to the board's along the connector, with the rows kept: flex contact n meets
+board pin 16 - n (odd n) or 18 - n (even n), as in the Flex columns of the [pinout](#pinout). Why the flex joins two
+contacts the board does not use is not known.
+
+With a continuity meter on an unplugged display, this predicts [likely]:
+
+1. The flex's **5 and 13** (VDD, the board's A6 and A2) are shorted together.
+2. The flex's **9 and 16** (GND, the board's A4 and B1) and the header's metal hold-downs read as one net.
+
+These joins are not visible, so they would be under the header or on the glass. Lay out your receptacle by the
+table: the flex's 15/16 end goes to your A1/B1 end.
 
 ## Circuit for your board
 
