@@ -23,6 +23,31 @@ Each fact is marked with where it comes from:
 | Panel supply (VCC) | supplied from outside, 7.5 to 16.5 V [DS]; the Nano X makes it with a TI TLV61046A boost converter [traced] and runs it at **8.75 V** [traced: test pad 38; 8.76 V with the display on] |
 | Connector on the display flex | Hirose BM20B(0.8)-16DP-0.4V(51) header [traced: mates with the receptacle below] |
 | Connector on your board | Hirose **BM20B(0.8)-16DS-0.4V(51)** receptacle, **LCSC / JLCPCB C3650517** [DS] |
+| Glass | 32 x 14 mm, 1.25 mm thick [traced], see [Mechanical](#mechanical) |
+
+## Mechanical
+
+Measured with calipers on a Nano X display module [traced]. Width is along the glass's long side, height along
+its short side.
+
+| Part | Dimension |
+|---|---|
+| Glass | 32 mm wide, 14 mm high, 1.25 mm thick |
+| Polariser | 28.6 mm wide, 14 mm high (the full glass height) |
+| Flex | 44.5 mm wide |
+| Flex length | 6.25 mm, including the metal cover and the connector |
+| Metal cover over the connector | 9.15 x 4.5 mm |
+
+The polariser covers all but 3.4 mm of the glass's width. The pixels lie under the polariser; the uncovered strip
+likely carries the controller chip and the flex bond, as is usual for chip-on-glass panels [likely].
+
+Not measured yet:
+
+- where the active area sits under the polariser, and the pixel pitch;
+- which glass edge the flex leaves from, where along that edge, and how the 44.5 mm width and the 6.25 mm length
+  lie relative to the glass;
+- where the connector sits under its metal cover, and which way it faces;
+- thicknesses of the polariser, flex and cover, and the stack height with the flex folded as in the Nano X.
 
 ## Connector
 
