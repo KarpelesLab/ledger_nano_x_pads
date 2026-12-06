@@ -8,6 +8,8 @@ Each fact is marked with where it comes from:
 - **[DS]** a manufacturer datasheet (Hirose BM20, Solomon Systech SSD1312 Rev 1.0)
 - **[SDK]** Ledger's `ledger-secure-sdk`
 - **[traced]** traced or measured on a Nano X board (see the rest of this repo)
+- **[captured]** read from logic-analyser captures of the SPI bus (test pads 31, 34, 35, 36) while a Nano X
+  boots, decoded with [visgrok](https://github.com/KarpelesLab/visgrok)
 - **[likely]** inferred from what the pin connects to on the Nano X, not measured
 
 ## Summary
@@ -18,7 +20,7 @@ Each fact is marked with where it comes from:
 | Controller | Solomon Systech SSD1312 [SDK]: the MCU reports `SEPROXYHAL_TAG_SESSION_START_EVENT_FEATURE_SCREEN_SSD1312` in `include/seproxyhal_protocol.h` |
 | Interface | 4-wire SPI (SCLK, MOSI, CS#, D/C#) plus RES#, write only [traced] |
 | Logic supply (VDD) | 3.3 V on the Nano X [traced]; SSD1312 accepts 1.65 to 3.5 V [DS] |
-| Panel supply (VCC) | supplied from outside, 7.5 to 16.5 V [DS]; the Nano X makes it with a TI TLV61046A boost converter [traced]; its voltage has not been measured |
+| Panel supply (VCC) | supplied from outside, 7.5 to 16.5 V [DS]; the Nano X makes it with a TI TLV61046A boost converter [traced] and runs it at **8.75 V** [traced: test pad 38; 8.76 V with the display on] |
 | Connector on the display flex | Hirose BM20B(0.8)-16DP-0.4V(51) header [traced: mates with the receptacle below] |
 | Connector on your board | Hirose **BM20B(0.8)-16DS-0.4V(51)** receptacle, **LCSC / JLCPCB C3650517** [DS] |
 
@@ -72,16 +74,22 @@ Y -1.4):
 | -1.0 | A2 (pin 3) | VDD, 3.3 V | B2 (pin 4) | SCLK |
 | -0.6 | A3 (pin 5) | D/C# | B3 (pin 6) | RES# [likely] |
 | -0.2 | A4 (pin 7) | GND | B4 (pin 8) | CS# |
-| +0.2 | A5 (pin 9) | VCOMH [likely] | B5 (pin 10) | IREF [likely] |
+| +0.2 | A5 (pin 9) | VCOMH | B5 (pin 10) | IREF |
 | +0.6 | A6 (pin 11) | VDD, 3.3 V | B6 (pin 12) | VCC, panel supply (high voltage) |
 | +1.0 | A7 (pin 13) | not connected | B7 (pin 14) | not connected |
 | +1.4 | A8 (pin 15) | not connected | B8 (pin 16) | not connected |
 | | hold-downs | GND | | |
 
-Where the [likely] entries come from, on the Nano X [traced]: RES# goes to the main MCU, not the secure element;
-VCOMH goes only to a capacitor to ground (C31); IREF goes only to a resistor to ground (R33). The SSD1312 needs
-exactly that on those two pins [DS]. "Not connected" means nothing on the Nano X board reaches those pads; the flex
-may still use them.
+Where the [likely] entry comes from, on the Nano X [traced]: RES# goes to the main MCU, not the secure element.
+
+VCOMH and IREF are confirmed by measurement with the display plugged in and on [traced]:
+
+- VCOMH goes only to a capacitor to ground (C31). It reads 7.92 V at test pad 37, and 0 V with the display
+  unplugged, so the controller on the flex drives it.
+- IREF goes only to a resistor to ground (R33). It reads 6.69 V at test pad 39, and 0 V with the display
+  unplugged. 6.69 V is VCC - 2.07 V with VCC at 8.76 V, and the SSD1312 holds its IREF pin at VCC - 2 V [DS].
+
+"Not connected" means nothing on the Nano X board reaches those pads; the flex may still use them.
 
 The **header on the display flex** mates face down, so looking straight at its contacts the rows appear swapped
 left to right: A1 (MOSI) is then at the same end as before but on the right.
@@ -107,14 +115,17 @@ Following the SSD1312 datasheet's application example for external VCC [DS], and
 |---|---|---|
 | VDD (A2, A6) | 3.3 V | decouple at the connector; the datasheet example uses 1 uF |
 | GND (B1, A4, hold-downs) | ground | |
-| VCC (B6) | output of a boost converter (the Nano X uses a TI TLV61046A) | 7.5 to 16.5 V; the datasheet example uses 12 V with 2.2 uF to ground |
+| VCC (B6) | output of a boost converter (the Nano X uses a TI TLV61046A) | 7.5 to 16.5 V; the Nano X uses 8.75 V, the datasheet example 12 V with 2.2 uF to ground |
 | VCOMH (A5) | capacitor to ground | datasheet example 2.2 uF |
-| IREF (B5) | resistor to ground | R = (VCC - 2 V) / 10 uA, so 1 Mohm at VCC = 12 V |
+| IREF (B5) | resistor to ground | R = (VCC - 2 V) / 10 uA: about 680 kohm at the Nano X's 8.75 V, 1 Mohm at 12 V |
 | MOSI, SCLK, CS#, D/C#, RES# | MCU SPI and GPIOs | 3.3 V logic (VDD level) |
 | A7, A8, B7, B8 | leave open | |
 
-The Nano X's own VCC voltage, C31 (VCOMH) and R33 (IREF) values have not been measured. With a donor board you can
-read them in place, as both parts go to ground, and the VCC voltage at test pad 38 while the display is on.
+The Nano X's VCC measures 8.75 V at test pad 38 with the display unplugged, and 8.76 V with the display on, so the
+boost holds it under load. With the TLV61046A's 0.795 V feedback reference, that puts the
+R25/R26 divider at a ratio of about 10 [likely, not read off the parts]. IREF sits at 6.69 V (test pad 39), so
+the reference current is 6.69 V / R33: about 680 kohm would give the datasheet's 10 uA. The C31 (VCOMH) and R33
+(IREF) values have not been measured; with a donor board you can read them in place, as both parts go to ground.
 
 IREF sets the segment current: ISEG = (contrast / 255) x 48 x IREF, so 10 uA gives the maximum 480 uA at contrast
 255 [DS]. Keep the IREF resistor tied to VCC's actual value.
@@ -124,6 +135,10 @@ IREF sets the segment current: ISEG = (contrast / 255) x 48 x IREF, so 10 uA giv
 Interface [DS]: 4-wire SPI, mode 0 (data sampled on the rising edge of SCLK), MSB first; D/C# low for a command
 byte, high for display data. SCLK cycle at least 50 ns, so up to 20 MHz. The controller cannot be read back over
 SPI.
+
+The Nano X does exactly that [captured]: mode 0, MSB first, D/C# low for commands. Within a byte SCLK runs at about
+2.5 MHz (400 ns per bit), CS# goes high between bytes, and a byte takes about 4.5 us with the gaps, so a full
+screen (8 pages of 128 bytes) takes about 5 ms.
 
 Power up, with external VCC [DS]:
 
@@ -135,14 +150,76 @@ Power up, with external VCC [DS]:
 Power down: send AEh (display off), turn VCC off, then turn VDD off (typically 100 ms later). VDD must never go off
 before VCC, and neither supply may be pulled to ground: leave VCC floating when off [DS].
 
+### What Ledger's firmware sends
+
+At boot, with SE OS 2.5.1 [captured, same bytes in three captures]. The command meanings are from the SSD1312
+command table [DS]:
+
+```
+AE                      display off
+20 02                   page addressing mode (reset value)
+00 10 B0                column 0, page 0
+81 40                   contrast 40h
+C0                      COM scan normal, COM0 to COM63 (reset value)
+A1                      segment remap: column 127 on SEG0
+A6                      normal display, 1 = pixel on (reset value)
+A8 3F                   64 MUX (reset value)
+D3 00                   display offset 0 (reset value)
+D9 1F                   pre-charge: phase 1 = 30 DCLK, phase 2 = 2 DCLK
+DA 10                   alternative SEG pin configuration, no left/right remap (reset value)
+DB 40                   VCOMH level, see below
+8D 14                   charge pump setting, see below
+A4                      display follows RAM (reset value)
+21 00 7F, 22 00 07      line and page ranges; ignored in page addressing mode
+40                      display start line 0 (reset value)
+```
+
+Then, before every screen update, it sends a short header and the 8 pages, each as `Bn` (page n) followed by 128
+data bytes:
+
+```
+DB xx  D5 x0  81 4x  A6 C0 A1  B0
+```
+
+AFh (display on) follows the first update, a blank screen, 5.4 ms after AEh. Across the captures the header's
+values change from one update to the next, apparently at random: the VCOMH byte is 40h or 60h, the oscillator
+frequency setting (D5h, A[7:4]) anything from 0 to 7 with the divide ratio left at 1, and the contrast 40h to 43h
+[captured]. A board of your own can just use fixed values.
+
+What that settles for this panel:
+
+- **Orientation: A1h with C0h**, 64 MUX, offset 0, DAh 10h. Ledger's screens are drawn into RAM upright (column 0
+  on the left, page 0 at the top, bit 0 the top pixel of a byte), so with these settings the image comes out the
+  right way round on the Nano X. The only setting that differs from the reset values is the segment remap (A1h).
+- **Contrast** stays around 40h, a quarter of the range: with IREF at 10 uA that is about 120 uA per segment
+  (formula above).
+- **Charge pump:** Ledger sends 8Dh 14h, the SSD1306's "charge pump on" value. On the SSD1312 the enable values
+  are 12h, 52h, 72h and 92h, and 14h does not match any of them, though the datasheet's text and bit table disagree
+  on which bit enables the pump [DS]. In any case the screen works with VCC from outside, and the measured 8.75 V
+  is none of the pump's settings (7.5, 8, 9 or 10 V). On your own board, leave 8Dh out, or send 8Dh 10h, which the
+  datasheet gives as "disable charge pump".
+- **VCOMH:** DBh takes A[5:4] [DS]; 40h has those bits at 00b (about 0.65 x VCC) and 60h at 10b (about 0.77 x
+  VCC), with bit 6 set as well, which the table does not define. Test pad 37 reads **7.92 V** with the display on
+  [traced], 0.90 x VCC (VCC reads 8.76 V with the display on). That is above the table's highest
+  level (0.83 x VCC), so bit 6 is not ignored: it seems to raise VCOMH. Since the header alternates between 40h
+  and 60h, a meter cannot tell which of the two gave 7.92 V. Use Ledger's 40h to match the Nano X.
+- **IREF:** Ledger never sends ADh, so the controller stays on the reset default, external IREF, which matches R33
+  on the board.
+- The capture does not include RES# (test pad 33), so its timing is not known. The first command comes 2.1 s after
+  the 3.3 V rail comes up (seen as CS# rising through its pull-up).
+
+The MCU bootloader (SE 2.0.2, "Bootloader Mode" screen) sends a different sequence [captured]:
+`AE 00 10 B0 81 FF A0 A2 A4 A6 A8 3F C0 D3 00 D5 8F D9 21 DB 40 AD 00`, a header of `D5 8F 81 FF A6 C0 A0 B0`
+before each update, then AFh. It uses A0h instead of A1h, yet its screen is also drawn upright in RAM. With
+everything else the same, one of the two must appear mirrored on the glass; which one has not been checked. Its
+A2h is not an SSD1312 command and its ADh 00h is outside the table's pattern, which suggests code written for
+another controller. Follow the SE OS sequence above.
+
 Initialization notes [DS]:
 
-- Do **not** enable the internal charge pump (command 8Dh with 12h/52h/72h/92h): VCC comes from outside, and the
-  flex does not bring out the charge pump capacitor pins.
+- Do **not** enable the internal charge pump: VCC comes from outside, and the flex does not bring out the charge
+  pump capacitor pins.
 - External IREF is the reset default (command ADh, A[4] = 0); keep it, since the flex brings IREF out to a resistor.
-- The panel's orientation (segment remap A0h/A1h, COM scan direction C0h/C8h), COM pin configuration (DAh) and any
-  display offset (D3h) are **not known** for this panel; the SSD1312 resets to a 128 x 64 layout, so start from
-  the reset values and flip A0h/A1h and C0h/C8h until the image is the right way round.
 
 ## Sources
 
@@ -154,4 +231,6 @@ Initialization notes [DS]:
   timing), 10 (application example), command table
 - Ledger `ledger-secure-sdk`, `include/seproxyhal_protocol.h`:
   https://github.com/LedgerHQ/ledger-secure-sdk/blob/master/include/seproxyhal_protocol.h
+- Logic-analyser captures of a Nano X booting (SE OS 2.5.1, and the MCU bootloader with SE 2.0.2), recorded and
+  decoded with visgrok: https://github.com/KarpelesLab/visgrok
 - This repo: the `BTB` entry in `components.js`, the OLED nets in `traces.js`, test pads 31 and 33 to 39 in `pads.js`

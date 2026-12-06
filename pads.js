@@ -37,8 +37,8 @@ window.PADS = [
   {"id":"34","name":"OLED CLK","notes":"","side":"back","x":3684,"y":1406,"r":45},
   {"id":"35","name":"OLED MOSI","notes":"","side":"back","x":3920,"y":1406,"r":45},
   {"id":"36","name":"OLED D/C","notes":"","side":"back","x":4052,"y":1148,"r":45},
-  {"id":"37","name":"OLED VCOMH?","notes":"BTB pin 9, filtered by C31 to ground: likely the OLED controller's VCOMH, which only needs a capacitor; not measured","side":"back","x":4308,"y":1770,"r":45},
-  {"id":"38","name":"OLED VCC","notes":"The OLED panel supply (7.5 to 16.5 V for an SSD1312): output of the X10 TLV61046A boost converter, to BTB pin 12; voltage not measured","side":"back","x":4414,"y":1970,"r":45},
-  {"id":"39","name":"OLED IREF?","notes":"Likely the OLED controller's IREF, with R33 to ground setting the segment current; not measured","side":"back","x":4778,"y":1152,"r":45},
+  {"id":"37","name":"OLED VCOMH","notes":"The OLED controller's VCOMH (COM deselect voltage): BTB pin 9, with C31 to ground. Measured 7.92 V with the display on, 0 V with it unplugged","side":"back","x":4308,"y":1770,"r":45},
+  {"id":"38","name":"OLED VCC","notes":"The OLED panel supply (7.5 to 16.5 V for an SSD1312): output of the X10 TLV61046A boost converter, to BTB pin 12; measured 8.75 V with the display unplugged, 8.76 V with it on","side":"back","x":4414,"y":1970,"r":45},
+  {"id":"39","name":"OLED IREF","notes":"The OLED controller's IREF, with R33 to ground setting the segment current. Measured 6.69 V with the display on (VCC - 2.07 V) and 0 V with it unplugged, as the SSD1312 holds this pin at VCC - 2 V","side":"back","x":4778,"y":1152,"r":45},
   {"id":"40","name":"Right button","notes":"","side":"back","x":4950,"y":1772,"r":45}
 ];
