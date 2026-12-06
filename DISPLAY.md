@@ -128,7 +128,7 @@ it (see [Orientation](#orientation)).
 |---|---|---|---|---|---|---|
 | -1.4 | A1 (pin 1) | 15 | MOSI (SDIN) | B1 (pin 2) | 16 | GND |
 | -1.0 | A2 (pin 3) | 13 | VDD, 3.3 V | B2 (pin 4) | 14 | SCLK |
-| -0.6 | A3 (pin 5) | 11 | D/C# | B3 (pin 6) | 12 | RES# [likely] |
+| -0.6 | A3 (pin 5) | 11 | D/C# | B3 (pin 6) | 12 | RES# |
 | -0.2 | A4 (pin 7) | 9 | GND | B4 (pin 8) | 10 | CS# |
 | +0.2 | A5 (pin 9) | 7 | VCOMH | B5 (pin 10) | 8 | IREF |
 | +0.6 | A6 (pin 11) | 5 | VDD, 3.3 V | B6 (pin 12) | 6 | VCC, panel supply (high voltage) |
@@ -136,7 +136,9 @@ it (see [Orientation](#orientation)).
 | +1.4 | A8 (pin 15) | 1 | not connected | B8 (pin 16) | 2 | not connected |
 | | hold-downs | | GND | | | |
 
-Where the [likely] entry comes from, on the Nano X [traced]: RES# goes to the main MCU, not the secure element.
+RES# is identified by elimination [traced]: it is the only display signal left, it goes to the main MCU (PA4)
+rather than the secure element that drives the SPI lines, and R23 pulls it low, so the display stays in reset until
+the MCU starts it. Its timing has not been captured.
 
 VCOMH and IREF are confirmed by measurement with the display plugged in and on [traced]:
 
@@ -294,9 +296,9 @@ What that settles for this panel:
 The MCU bootloader (SE 2.0.2, "Bootloader Mode" screen) sends a different sequence [captured]:
 `AE 00 10 B0 81 FF A0 A2 A4 A6 A8 3F C0 D3 00 D5 8F D9 21 DB 40 AD 00`, a header of `D5 8F 81 FF A6 C0 A0 B0`
 before each update, then AFh. It uses A0h instead of A1h, yet its screen is also drawn upright in RAM. With
-everything else the same, one of the two must appear mirrored on the glass; which one has not been checked. Its
-A2h is not an SSD1312 command and its ADh 00h is outside the table's pattern, which suggests code written for
-another controller. Follow the SE OS sequence above.
+everything else the same, one of the two would appear mirrored on this panel. Its A2h is not an SSD1312 command
+and its ADh 00h is outside the table's pattern: the bootloader likely still carries code for the screen of older
+Nano X units, with another controller or panel [likely]. Follow the SE OS sequence above.
 
 Initialization notes [DS]:
 

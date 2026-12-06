@@ -33,7 +33,7 @@ window.PADS = [
   {"id":"30","name":"SE CLK-IN","notes":"","side":"back","x":3129,"y":1368,"r":45},
   {"id":"31","name":"OLED SPI CS","notes":"","side":"back","x":3454,"y":854,"r":45},
   {"id":"32","name":"SEPROXYHAL","notes":"","side":"back","x":3450,"y":1404,"r":45},
-  {"id":"33","name":"OLED RESET?","notes":"Likely OLED reset, not confirmed: goes to the main MCU, not the secure element","side":"back","x":3686,"y":1150,"r":45},
+  {"id":"33","name":"OLED RESET","notes":"OLED reset (RES#), identified by elimination: the only display signal left, driven by the main MCU rather than the secure element","side":"back","x":3686,"y":1150,"r":45},
   {"id":"34","name":"OLED CLK","notes":"","side":"back","x":3684,"y":1406,"r":45},
   {"id":"35","name":"OLED MOSI","notes":"","side":"back","x":3920,"y":1406,"r":45},
   {"id":"36","name":"OLED D/C","notes":"","side":"back","x":4052,"y":1148,"r":45},

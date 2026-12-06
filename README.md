@@ -53,7 +53,7 @@ not confirmed; the others were measured or follow from what the pad connects to.
 | 30 | SE CLK-IN |  |
 | 31 | OLED SPI CS |  |
 | 32 | SEPROXYHAL |  |
-| 33 | OLED RESET? | Likely OLED reset, not confirmed: goes to the main MCU, not the secure element |
+| 33 | OLED RESET | OLED reset (RES#), identified by elimination: the only display signal left, driven by the main MCU rather than the secure element |
 | 34 | OLED CLK |  |
 | 35 | OLED MOSI |  |
 | 36 | OLED D/C |  |
