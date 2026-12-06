@@ -164,6 +164,11 @@ with the rows kept, the mirror must run along them. So flex contact n meets boar
 (even n), as in the Flex columns of the [pinout](#pinout): the flex's 15/16 end goes to the board's A1/B1 end.
 Seeing which end of the flex sits nearer test pad 39 when mated on the Nano X would confirm it.
 
+The flex grounds both ends of its even row: its contacts **2 and 16** are each joined to ground [traced]. That
+fits even meeting row B, whose B1 is GND on the board, and rules out the rows being swapped, which would put the
+flex's 2 or 16 on MOSI. It holds either way along the row, so it does not settle the direction: with the mapping
+above, the flex's 16 meets the board's GND (B1) and its 2 the unconnected B8.
+
 Probing the 0.4 mm contacts directly is unreliable. The header's metal fittings sit in line with its rows, at each
 end, and look like contacts: seen from the back, each row shows 10 tails, a grounded fitting, the 8 contacts, then
 another grounded fitting [traced]. Taking fittings for contacts gave continuity readings that contradicted the
