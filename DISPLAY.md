@@ -192,7 +192,7 @@ Following the SSD1312 datasheet's application example for external VCC [DS], and
 | VDD (A2, A6) | 3.3 V | join both on your board, as the Nano X does; decouple at the connector, the datasheet example uses 1 uF |
 | GND (B1, A4, hold-downs) | ground | join both on your board, as the Nano X does |
 | VCC (B6) | output of a boost converter (the Nano X uses a TI TLV61046A) | 7.5 to 16.5 V; the Nano X uses 8.75 V, the datasheet example 12 V with 2.2 uF to ground |
-| VCOMH (A5) | capacitor to ground | datasheet example 2.2 uF |
+| VCOMH (A5) | capacitor to ground | 2.2 uF, as in the datasheet example and, likely, the Nano X |
 | IREF (B5) | resistor to ground | R = (VCC - 2 V) / IREF, for 10 +/- 2 uA. The Nano X uses 560 kohm (12 uA at its 8.76 V); 680 kohm gives 10 uA, 1 Mohm at 12 V |
 | MOSI, SCLK, CS#, D/C#, RES# | MCU SPI and GPIOs | 3.3 V logic (VDD level) |
 | A7, A8, B7, B8 | leave open | |
@@ -203,7 +203,11 @@ R25/R26 divider at a ratio of about 10 [likely, not read off the parts].
 
 R33 reads 564 kohm in place, from test pad 39 to ground with the display unplugged [traced], so likely a 560 kohm
 part. With IREF at 6.69 V, the reference current is 6.69 V / 564 kohm = **11.9 uA**, at the top of the datasheet's
-10 +/- 2 uA. The C31 (VCOMH) value has not been measured.
+10 +/- 2 uA.
+
+C31, the VCOMH capacitor, reads 1.8 uF in place with the display unplugged [traced]. Ceramic capacitors of this
+size usually come in 1, 2.2 and 4.7 uF, so it is likely a 2.2 uF part reading 18% low, within the usual +/-20%
+tolerance [likely], which is the datasheet example's value.
 
 IREF sets the segment current: ISEG = (contrast / 255) x 48 x IREF, so 10 uA gives the maximum 480 uA at contrast
 255 [DS]. Keep the IREF resistor tied to VCC's actual value.

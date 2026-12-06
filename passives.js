@@ -65,7 +65,7 @@ window.PASSIVES = [
   {"id":"R31","kind":"R","side":"back","box":[1217,949,46,91],"axis":"v"},
   {"id":"R32","kind":"R","side":"back","box":[1218,810,60,100],"axis":"v"},
   {"id":"C30","kind":"C","side":"back","box":[4201,1092,78,144],"axis":"v"},
-  {"id":"C31","kind":"C","side":"back","box":[4202,1478,76,124],"axis":"v"},
+  {"id":"C31","kind":"C","side":"back","box":[4202,1478,76,124],"axis":"v","notes":"OLED VCOMH capacitor, test pad 37 to ground: reads 1.8 uF in place with the display unplugged, likely a 2.2 uF part as in the SSD1312 datasheet example"},
   {"id":"C32","kind":"C","side":"back","box":[4211,906,58,122],"axis":"v"},
   {"id":"C33","kind":"C","side":"back","box":[4524,1826,91,164],"axis":"v"},
   {"id":"C34","kind":"C","side":"back","box":[4648,1853,56,118],"axis":"v"},
